@@ -1,0 +1,476 @@
+# Ранги и права Vanilika. После правок: /rank reload
+# weight - вес (выше = главнее). inherit - от кого наследует права. permissions - права ("-узел" отбирает право, "узел.*" даёт всё по префиксу).
+# prefix - MiniMessage (градиенты и цвета). price/icon/perks - для меню /ranks. sellable - можно выдавать через /rank give (оплата с сайта).
+# locked - выдаётся только из консоли. daily-commands - ежедневная награда (/rank daily). on-get-commands - при получении ранга. join-message - сообщение при входе.
+# cooldowns - кулдаун команд в секундах (/fix это /repair); наследуется от младшего ранга, если не указан.
+groups:
+  default:
+    weight: 0
+    display: Игрок
+    prefix: <gray></gray>
+    permissions:
+    - essentials.sethome
+    - essentials.sethome.multiple
+    - essentials.sethome.multiple.default
+    - essentials.home
+    - essentials.delhome
+    - essentials.tpa
+    - essentials.tpahere
+    - essentials.tptoggle
+    - essentials.tpaccept
+    - essentials.tpdeny
+    - essentials.tpacancel
+    - essentials.spawn
+    - essentials.warp
+    - essentials.warps.*
+    - essentials.msg
+    - essentials.mail
+    - essentials.mail.send
+    - essentials.afk
+    - essentials.list
+    - essentials.balance
+    - essentials.pay
+    - essentials.balancetop
+    - essentials.ignore
+    - essentials.help
+    - essentials.motd
+    - essentials.rules
+    - essentials.ping
+    - essentials.depth
+    - essentials.getpos
+    - essentials.compass
+    - essentials.kit
+  villager:
+    weight: 10
+    display: Villager
+    price: 19
+    icon: WHEAT
+    sellable: true
+    name-color: '#D9D2A6'
+    prefix: '<#D9D2A6>☘ ᴠɪʟʟᴀɢᴇʀ</#D9D2A6> '
+    inherit: []
+    permissions:
+    - essentials.kits.villager
+    - essentials.hat
+    perks:
+    - Бежевый префикс и ник
+    - '/hat: любой блок на голову'
+    - 'Кит /kit villager: раз в 14 дн.'
+    on-get-commands:
+    - crates give %player% resursik 1
+  wanderer:
+    weight: 20
+    display: Wanderer
+    price: 39
+    icon: LEATHER_BOOTS
+    sellable: true
+    name-color: '#AAAAAA'
+    prefix: '<gray>✦ ᴡᴀɴᴅᴇʀᴇʀ</gray> '
+    inherit:
+    - villager
+    permissions:
+    - essentials.kits.wanderer
+    - -essentials.kits.villager
+    perks:
+    - Серый префикс и ник
+    - 'Кит /kit wanderer: раз в 15 дн.'
+    on-get-commands:
+    - crates give %player% resursik 1
+  miner:
+    weight: 30
+    display: Miner
+    price: 89
+    icon: IRON_PICKAXE
+    sellable: true
+    name-color: '#55FF55'
+    prefix: '<green>♦ ᴍɪɴᴇʀ</green> '
+    inherit:
+    - wanderer
+    permissions:
+    - essentials.kits.miner
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - essentials.trash
+    perks:
+    - '/trash: мусорка где угодно'
+    - 'Кит /kit miner: раз в 16 дн.'
+    on-get-commands:
+    - crates give %player% resursik 2
+  hunter:
+    weight: 40
+    display: Hunter
+    price: 149
+    icon: BOW
+    sellable: true
+    name-color: '#00AA00'
+    prefix: '<dark_green>♣ ʜᴜɴᴛᴇʀ</dark_green> '
+    inherit:
+    - miner
+    permissions:
+    - essentials.kits.hunter
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - essentials.enderchest
+    - essentials.feed
+    perks:
+    - '/ec: эндер-сундук где угодно'
+    - '/feed: насытиться раз в 3 часа'
+    - 'Ежедневно: кейс «Ресурсик»'
+    - 'Кит /kit hunter: раз в 17 дн.'
+    cooldowns:
+      feed: 10800
+    daily-commands:
+    - crates give %player% resursik 1
+    on-get-commands:
+    - crates give %player% resursik 3
+  ranger:
+    weight: 50
+    display: Ranger
+    price: 229
+    icon: SPYGLASS
+    sellable: true
+    name-color: '#00AAAA'
+    prefix: '<dark_aqua>✧ ʀᴀɴɢᴇʀ</dark_aqua> '
+    inherit:
+    - hunter
+    permissions:
+    - essentials.kits.ranger
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - essentials.workbench
+    - essentials.firework
+    perks:
+    - '/workbench: верстак где угодно'
+    - '/firework: салют из ракеты в руке'
+    - 'Кит /kit ranger: раз в 18 дн.'
+    daily-commands:
+    - crates give %player% resursik 1
+    on-get-commands:
+    - crates give %player% resursik 3
+  knight:
+    weight: 60
+    display: Knight
+    price: 329
+    icon: IRON_SWORD
+    sellable: true
+    name-color: '#5555FF'
+    prefix: '<blue>⚔ ᴋɴɪɢʜᴛ</blue> '
+    inherit:
+    - ranger
+    permissions:
+    - essentials.kits.knight
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - essentials.anvil
+    - essentials.ptime
+    - essentials.pweather
+    - essentials.repair
+    perks:
+    - '/fix: починить предмет в руке раз в 48 часов'
+    - '/anvil: наковальня где угодно'
+    - '/ptime и /pweather: своё время и погода только для вас'
+    - 'Ежедневно: 2 кейса «Ресурсик»'
+    - 'Кит /kit knight: раз в 20 дн.'
+    cooldowns:
+      repair: 172800
+    daily-commands:
+    - crates give %player% resursik 2
+    on-get-commands:
+    - crates give %player% resursik 4
+  guardian:
+    weight: 70
+    display: Guardian
+    price: 429
+    icon: SHIELD
+    sellable: true
+    name-color: '#4FC3F7'
+    prefix: '<gradient:#4FC3F7:#1E40AF>♠ ɢᴜᴀʀᴅɪᴀɴ</gradient> '
+    inherit:
+    - knight
+    permissions:
+    - essentials.kits.guardian
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - -essentials.kits.knight
+    - essentials.grindstone
+    - essentials.stonecutter
+    - essentials.smithingtable
+    - essentials.loom
+    - essentials.cartographytable
+    perks:
+    - /fix раз в 24 часа
+    - Точило, камнерез, кузнечный стол, ткацкий станок и стол картографа где угодно
+    - Голубой градиентный префикс
+    - 'Кит /kit guardian: раз в 22 дн.'
+    cooldowns:
+      repair: 86400
+    daily-commands:
+    - crates give %player% resursik 2
+    on-get-commands:
+    - crates give %player% resursik 5
+  paladin:
+    weight: 80
+    display: Paladin
+    price: 529
+    icon: GOLDEN_SWORD
+    sellable: true
+    name-color: '#FFD86F'
+    prefix: '<gradient:#FFE29A:#FF9F43>✪ ᴘᴀʟᴀᴅɪɴ</gradient> '
+    inherit:
+    - guardian
+    permissions:
+    - essentials.kits.paladin
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - -essentials.kits.knight
+    - -essentials.kits.guardian
+    - essentials.nick
+    - essentials.nick.color
+    - essentials.chat.color
+    - vanilikaranks.chatcolor
+    - essentials.heal
+    perks:
+    - /fix раз в 12 часов
+    - '/heal: полное здоровье раз в 6 часов'
+    - '/nick: свой ник'
+    - Цветной текст в чате (&a, &#ff8800)
+    - Золотой градиентный префикс
+    - 'Ежедневно: «Ресурсик» ×2 и «Огонёчек» ×1'
+    - 'Кит /kit paladin: раз в 24 дн.'
+    cooldowns:
+      repair: 43200
+      heal: 21600
+    daily-commands:
+    - crates give %player% resursik 2
+    - crates give %player% ogonechek 1
+    on-get-commands:
+    - crates give %player% ogonechek 1
+  baron:
+    weight: 90
+    display: Baron
+    price: 629
+    icon: NETHERITE_SWORD
+    sellable: true
+    name-color: '#EF4444'
+    prefix: '<gradient:#EF4444:#7F1D1D>❖ ʙᴀʀᴏɴ</gradient> '
+    inherit:
+    - paladin
+    permissions:
+    - essentials.kits.baron
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - -essentials.kits.knight
+    - -essentials.kits.guardian
+    - -essentials.kits.paladin
+    - essentials.itemname
+    - essentials.itemlore
+    perks:
+    - /fix раз в 8 часов, /heal раз в 4 часа
+    - '/itemname и /itemlore: переименовывайте предметы и добавляйте описание'
+    - Красное сообщение при входе на сервер
+    - Красный градиентный префикс
+    - 'Кит /kit baron: раз в 26 дн.'
+    cooldowns:
+      repair: 28800
+      heal: 14400
+    daily-commands:
+    - crates give %player% resursik 2
+    - crates give %player% ogonechek 1
+    on-get-commands:
+    - crates give %player% ogonechek 2
+    join-message: true
+  lord:
+    weight: 100
+    display: Lord
+    price: 729
+    icon: AMETHYST_SHARD
+    sellable: true
+    name-color: '#A78BFA'
+    prefix: '<gradient:#C4B5FD:#7C3AED>♞ ʟᴏʀᴅ</gradient> '
+    inherit:
+    - baron
+    permissions:
+    - essentials.kits.lord
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - -essentials.kits.knight
+    - -essentials.kits.guardian
+    - -essentials.kits.paladin
+    - -essentials.kits.baron
+    perks:
+    - /fix раз в 6 часов, /heal раз в 3 часа, /feed раз в час
+    - Фиолетовый градиентный префикс
+    - 'Ежедневно: «Ресурсик» ×3 и «Огонёчек» ×1'
+    - 'Кит /kit lord: раз в 28 дн.'
+    cooldowns:
+      repair: 21600
+      heal: 10800
+      feed: 3600
+    daily-commands:
+    - crates give %player% resursik 3
+    - crates give %player% ogonechek 1
+    on-get-commands:
+    - crates give %player% ogonechek 2
+    join-message: true
+  king:
+    weight: 110
+    display: King
+    price: 829
+    icon: GOLDEN_HELMET
+    sellable: true
+    name-color: '#FFFFFF'
+    prefix: '<rainbow>♚ ᴋɪɴɢ</rainbow> '
+    inherit:
+    - lord
+    permissions:
+    - essentials.kits.king
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - -essentials.kits.knight
+    - -essentials.kits.guardian
+    - -essentials.kits.paladin
+    - -essentials.kits.baron
+    - -essentials.kits.lord
+    - essentials.skull
+    perks:
+    - /fix раз в 4 часа, /heal раз в 2 часа
+    - '/skull: голова любого игрока'
+    - Радужный префикс
+    - 'Ежедневно: «Ресурсик» ×3 и «Огонёчек» ×2'
+    - 'Кит /kit king: раз в 30 дн.'
+    cooldowns:
+      repair: 14400
+      heal: 7200
+    daily-commands:
+    - crates give %player% resursik 3
+    - crates give %player% ogonechek 2
+    on-get-commands:
+    - crates give %player% enderchik 1
+    join-message: true
+  admin:
+    weight: 120
+    display: Admin
+    price: 919
+    icon: DIAMOND_BLOCK
+    sellable: true
+    name-color: '#FB923C'
+    prefix: '<gradient:#FB923C:#F43F5E><bold>★ ᴀᴅᴍɪɴ</bold></gradient> '
+    inherit:
+    - king
+    permissions:
+    - essentials.kits.admin
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - -essentials.kits.knight
+    - -essentials.kits.guardian
+    - -essentials.kits.paladin
+    - -essentials.kits.baron
+    - -essentials.kits.lord
+    - -essentials.kits.king
+    perks:
+    - /fix раз в 3 часа, /heal раз в 1,5 часа
+    - Оранжево-красный жирный префикс
+    - 'Ежедневно: «Огонёчек» ×2 и «Эндерчик» ×1'
+    - 'Косметический ранг: прав администратора не даёт'
+    - 'Кит /kit admin: раз в 32 дн.'
+    cooldowns:
+      repair: 10800
+      heal: 5400
+    daily-commands:
+    - crates give %player% ogonechek 2
+    - crates give %player% enderchik 1
+    on-get-commands:
+    - crates give %player% enderchik 1
+    join-message: true
+  op:
+    weight: 130
+    display: OP
+    price: 999
+    icon: NETHERITE_BLOCK
+    sellable: true
+    name-color: '#FDE047'
+    prefix: '<gradient:#FDE047:#F43F5E><bold>✺ ᴏᴘ</bold></gradient> '
+    inherit:
+    - admin
+    permissions:
+    - essentials.kits.op
+    - -essentials.kits.villager
+    - -essentials.kits.wanderer
+    - -essentials.kits.miner
+    - -essentials.kits.hunter
+    - -essentials.kits.ranger
+    - -essentials.kits.knight
+    - -essentials.kits.guardian
+    - -essentials.kits.paladin
+    - -essentials.kits.baron
+    - -essentials.kits.lord
+    - -essentials.kits.king
+    - -essentials.kits.admin
+    perks:
+    - /fix раз в 2 часа, /heal раз в час, /feed раз в 30 минут
+    - Золотисто-красный жирный префикс
+    - 'Ежедневно: «Огонёчек» ×3 и «Эндерчик» ×1'
+    - 'Высший ранг. Косметический: прав оператора не даёт'
+    - 'Кит /kit op: раз в 35 дн.'
+    cooldowns:
+      repair: 7200
+      heal: 3600
+      feed: 1800
+    daily-commands:
+    - crates give %player% ogonechek 3
+    - crates give %player% enderchik 1
+    on-get-commands:
+    - crates give %player% enderchik 2
+    join-message: true
+  moderator:
+    weight: 200
+    display: Модератор
+    sellable: false
+    name-color: '#55FF55'
+    prefix: '<green><bold>✚ ᴍᴏᴅ</bold></green> '
+    inherit:
+    - op
+    permissions:
+    - essentials.kick
+    - essentials.mute
+    - essentials.tempban
+    - essentials.seen
+    - essentials.invsee
+    - coreprotect.inspect
+    - coreprotect.lookup
+    - coreprotect.help
+    - grim.alerts
+  owner:
+    weight: 1000
+    display: Владелец
+    sellable: false
+    locked: true
+    name-color: '#FF5555'
+    prefix: '<gradient:#FF3B3B:#FFD86F><bold>♛ ᴏᴡɴᴇʀ</bold></gradient> '
+    inherit: []
+    permissions:
+    - '*'

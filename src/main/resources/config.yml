@@ -1,0 +1,18 @@
+# ===== VanilikaRanks =====
+# Сами ранги и права: ranks.yml (после правок /rank reload)
+
+timezone: "Europe/Moscow"
+donate-command: "donate"        # что открывает кнопка в меню /ranks
+
+# Свой формат чата (EssentialsXChat не нужен). Если поставите другой чат-плагин, выключите.
+chat:
+  enabled: true
+  separator: " <dark_gray>»</dark_gray> "
+
+# Сообщение при входе для рангов с join-message: true
+join-message:
+  enabled: true
+  format: "{prefix}<white>{player}</white> <gray>заходит на Vanilika"
+
+# Объявление при выдаче ранга через /rank give
+purchase-broadcast: "<gold>{player}</gold> <gray>получает ранг</gray> {prefix}<gray>Спасибо за поддержку Vanilika!"

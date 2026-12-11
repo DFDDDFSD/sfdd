@@ -1,0 +1,30 @@
+name: VanilikaRanks
+version: '1.0.0'
+main: ru.vanilika.ranks.VanilikaRanks
+api-version: '1.21'
+description: Ранги, права и префиксы Vanilika (замена LuckPerms)
+load: STARTUP
+softdepend: [Vault, PlaceholderAPI]
+loadbefore: [Essentials, EssentialsChat, TAB, VanilikaShop, VanilikaJobs, VanilikaPass]
+commands:
+  rank:
+    description: Управление рангами
+    usage: /rank [list|info|set|give|remove|daily|reload]
+    aliases: [vr, vrank, vranks]
+  ranks:
+    description: Меню привилегий Vanilika
+    usage: /ranks
+    aliases: [privileges, privilegii]
+permissions:
+  vanilikaranks.use:
+    description: Смотреть меню рангов
+    default: true
+  vanilikaranks.chatcolor:
+    description: Цветной текст в чате
+    default: false
+  vanilikaranks.cooldown.bypass:
+    description: Обход кулдаунов команд рангов
+    default: false
+  vanilikaranks.admin:
+    description: Управление рангами
+    default: op
